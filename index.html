@@ -16,33 +16,40 @@
 
     <style>
         :root {
-            --primary: #8E354A; /* 日式傳統色：蘇芳 (深紅) 代表紅葉 */
-            --secondary: #2F4F4F; /* 深綠色 */
-            --bg: #F9F7F2; /* 和紙白 */
-            --card-bg: #FFFFFF;
+            --primary: #8E354A;   /* 蘇芳紅 */
+            --secondary: #465362; /* 深墨藍 */
+            --bg: #F6F1E8;        /* 和紙米白 */
+            --card-bg: #FFFDF8;
             --text: #333333;
             --gray: #888888;
-            --accent: #D4AF37; /* 金色 */
+            --accent: #D4AF37;    /* 金色 */
+            --soft-red: #C8553D;
         }
 
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
         body {
             margin: 0;
             padding: 0;
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
-                         "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
-            background-color: var(--bg);
+                         "Hiragino Sans", "PingFang TC", system-ui, sans-serif;
+            background:
+                linear-gradient(135deg, rgba(255,255,255,0.8), rgba(246,241,232,0.9)),
+                repeating-linear-gradient(0deg, rgba(0,0,0,0.02), rgba(0,0,0,0.02) 1px, transparent 1px, transparent 16px);
             color: var(--text);
-            padding-bottom: 40px;
+            padding-bottom: 70px; /* 預留底部導覽列 */
         }
 
         /* 頂部 Header */
         header {
             position: relative;
-            height: 220px;
-            /* 若要完全離線自備圖，請放 header.jpg 在同資料夾，改成下面這行 */
-            /* background-image: url('header.jpg'); */
-            background-image: url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            height: 230px;
+            background-image:
+                linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.6)),
+                url("header.jpg"); /* 請自行放一張同名圖到資料夾 */
             background-size: cover;
             background-position: center;
             color: white;
@@ -50,216 +57,510 @@
             flex-direction: column;
             justify-content: flex-end;
             padding: 20px;
+            overflow: hidden;
         }
-        header::after {
-            content: '';
+
+        header::before {
+            /* 和風紙邊 */
+            content: "";
             position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 100%);
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 10% 0%, rgba(255,255,255,0.25) 0, transparent 55%),
+                radial-gradient(circle at 90% 0%, rgba(255,255,255,0.3) 0, transparent 55%);
+            mix-blend-mode: screen;
+            pointer-events: none;
         }
+
         .header-content {
             position: relative;
             z-index: 2;
         }
-        h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: 1px; }
-        .subtitle { font-size: 14px; opacity: 0.9; margin-top: 5px; }
-        
+
+        .trip-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.6);
+            background: rgba(0,0,0,0.2);
+            font-size: 11px;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            opacity: 0.95;
+            margin-top: 4px;
+        }
+
+        .subline {
+            margin-top: 6px;
+            font-size: 11px;
+            opacity: 0.85;
+        }
+
         /* 倒數計時器 */
         .countdown-badge {
             position: absolute;
-            top: 20px;
-            right: 20px;
-            background: rgba(255,255,255,0.2);
-            backdrop-filter: blur(5px);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            color: white;
-            border: 1px solid rgba(255,255,255,0.4);
+            top: 16px;
+            right: 16px;
+            background: rgba(246,241,232,0.1);
+            backdrop-filter: blur(6px);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            color: #FFF7E3;
+            border: 1px solid rgba(255,247,227,0.7);
             z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .countdown-badge span {
+            font-size: 14px;
         }
 
         /* 日期導航條 */
         .nav-scroll {
             display: flex;
             overflow-x: auto;
-            background: white;
-            padding: 15px 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            background: rgba(255,253,248,0.95);
+            padding: 10px 12px 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
             position: sticky;
             top: 0;
-            z-index: 100;
-            scrollbar-width: none; /* Firefox */
+            z-index: 20;
+            scrollbar-width: none;
+            backdrop-filter: blur(10px);
         }
-        .nav-scroll::-webkit-scrollbar { display: none; } /* Chrome/Safari */
-        
+
+        .nav-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
         .date-item {
             flex: 0 0 auto;
             text-align: center;
-            margin: 0 10px;
-            padding: 8px 16px;
-            border-radius: 20px;
-            color: var(--gray);
-            transition: all 0.3s ease;
+            margin: 0 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            color: var(--secondary);
+            transition: all 0.25s ease;
             cursor: pointer;
             white-space: nowrap;
+            border: 1px solid transparent;
+            background: rgba(255,255,255,0.6);
+            font-size: 12px;
         }
+
         .date-item.active {
-            background-color: var(--primary);
-            color: white;
-            box-shadow: 0 4px 10px rgba(142, 53, 74, 0.3);
+            background: linear-gradient(135deg, #8E354A, #C8553D);
+            color: #FFFDF6;
+            border-color: rgba(255,255,255,0.8);
+            box-shadow: 0 4px 10px rgba(142, 53, 74, 0.35);
         }
-        .date-day { font-size: 12px; text-transform: uppercase; }
-        .date-num { font-size: 18px; font-weight: bold; }
+
+        .date-day {
+            font-size: 11px;
+        }
+
+        .date-num {
+            font-size: 15px;
+            font-weight: 700;
+        }
 
         /* 主要內容區 */
-        .container { padding: 20px; animation: fadeIn 0.5s ease; }
+        .container {
+            padding: 18px 16px 24px;
+        }
 
         /* 天氣 Widget */
         .weather-widget {
-            background: white;
-            border-radius: 16px;
-            padding: 15px 20px;
+            background: linear-gradient(135deg, #FFFDF8, #F6ECE0);
+            border-radius: 18px;
+            padding: 14px 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            margin-bottom: 18px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.04);
         }
-        .weather-info { display: flex; flex-direction: column; }
-        .weather-loc { font-size: 14px; color: var(--gray); }
-        .weather-temp { font-size: 24px; font-weight: bold; margin-top: 2px; }
-        .weather-icon { font-size: 26px; }
+
+        .weather-left {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .weather-loc {
+            font-size: 13px;
+            color: var(--secondary);
+        }
+
+        .weather-temp {
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .weather-extra {
+            font-size: 11px;
+            color: var(--gray);
+        }
+
+        .weather-right {
+            text-align: right;
+        }
+
+        .weather-icon {
+            font-size: 26px;
+        }
+
+        .weather-day-label {
+            font-size: 11px;
+            margin-top: 4px;
+            color: var(--secondary);
+        }
 
         /* 區塊標題 */
         .section-title {
-            font-size: 18px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            border-left: 4px solid var(--primary);
-            padding-left: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 18px 0 10px;
             display: flex;
             align-items: center;
+            gap: 6px;
+            color: var(--secondary);
+        }
+
+        .section-title::before {
+            content: "";
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            border: 2px solid var(--primary);
+            border-right-color: transparent;
+            border-bottom-color: transparent;
+            transform: rotate(-45deg);
         }
 
         /* 卡片樣式 */
         .card {
             background: var(--card-bg);
             border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            padding: 16px 16px 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
         }
-        .card-row { 
-            display: flex; 
-            margin-bottom: 8px; 
-            font-size: 14px; 
-            color: #555; 
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 0 0, rgba(255,255,255,0.6) 0, transparent 55%),
+                radial-gradient(circle at 100% 0, rgba(255,255,255,0.4) 0, transparent 55%);
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .card-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-row {
+            display: flex;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #555;
             align-items: flex-start;
+            gap: 4px;
         }
+
         .card-row .icon {
-            width: 22px;
+            width: 18px;
             display: inline-block;
             text-align: center;
-            margin-right: 6px;
+            font-size: 15px;
+            margin-top: 1px;
+        }
+
+        .card-label {
+            font-weight: 600;
+            margin-right: 4px;
+            color: #333;
+        }
+
+        /* 航班卡片 */
+        .flight-card {
+            border-top: 3px solid var(--secondary);
+        }
+
+        .flight-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .flight-code {
+            font-weight: 700;
             font-size: 16px;
         }
-        .card-label { font-weight: bold; margin-right: 5px; color: #333; }
-        
-        /* 航班卡片 */
-        .flight-card { border-top: 3px solid var(--secondary); }
-        .flight-route { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            margin-bottom: 10px; 
-            font-weight: bold; 
-            font-size: 18px; 
+
+        .flight-tag {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: #F7F1EA;
         }
-        .flight-time { display: flex; justify-content: space-between; font-size: 14px; color: var(--gray); }
-        .flight-icon { font-size: 18px; }
+
+        .flight-route {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin: 6px 0 3px;
+            color: var(--secondary);
+        }
+
+        .flight-note {
+            font-size: 11px;
+            color: var(--primary);
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
 
         /* 住宿卡片 */
-        .hotel-card { border-top: 3px solid var(--accent); }
-        .hotel-name { font-weight: bold; font-size: 16px; margin-bottom: 10px; display: block;}
-        .map-link { 
-            color: var(--primary); 
-            text-decoration: none; 
-            font-size: 12px; 
-            border: 1px solid var(--primary); 
-            padding: 2px 8px; 
-            border-radius: 4px; 
+        .hotel-card {
+            border-top: 3px solid var(--accent);
+        }
+
+        .hotel-name {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .hotel-night-chip {
+            font-size: 11px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: #FFF4D9;
+            color: #947000;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .map-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 11px;
+            border: 1px solid var(--primary);
+            padding: 1px 6px;
+            border-radius: 999px;
             margin-left: 5px;
         }
 
         /* 時間軸樣式 */
-        .timeline { position: relative; padding-left: 15px; }
+        .day-label {
+            font-size: 13px;
+            color: var(--secondary);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .day-label span.dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 16px;
+            margin-top: 6px;
+        }
+
         .timeline::before {
             content: '';
             position: absolute;
-            left: 6px;
-            top: 5px;
+            left: 7px;
+            top: 3px;
             bottom: 0;
             width: 2px;
-            background: #E0E0E0;
+            background: rgba(0,0,0,0.06);
         }
+
         .timeline-item {
             position: relative;
-            padding-left: 25px;
-            padding-bottom: 25px;
+            padding-left: 18px;
+            padding-bottom: 18px;
+            opacity: 0;
+            transform: translateY(8px);
+            animation: itemFade 0.35s ease forwards;
         }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.03s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.06s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.09s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.12s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.15s; }
+        .timeline-item:nth-child(6) { animation-delay: 0.18s; }
+        .timeline-item:nth-child(7) { animation-delay: 0.21s; }
+
         .timeline-dot {
             position: absolute;
             left: 0;
-            top: 6px;
+            top: 4px;
             width: 14px;
             height: 14px;
-            background: white;
+            background: #FFFDF8;
             border: 3px solid var(--primary);
             border-radius: 50%;
-            z-index: 2;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
+
         .timeline-time {
-            font-size: 13px;
-            font-weight: bold;
+            font-size: 12px;
+            font-weight: 600;
             color: var(--primary);
+            margin-bottom: 3px;
+        }
+
+        .timeline-content {
+            background: #FFFDF8;
+            padding: 9px 11px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .timeline-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
             margin-bottom: 4px;
         }
-        .timeline-content {
-            background: white;
-            padding: 12px 15px;
-            border-radius: 12px;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+
+        .timeline-title {
+            font-weight: 600;
+            font-size: 13px;
         }
-        .timeline-title { font-weight: bold; font-size: 15px; margin-bottom: 4px; }
-        .timeline-desc { font-size: 13px; color: #666; line-height: 1.4; }
-        .tag {
-            display: inline-block;
+
+        .timeline-tag-chip {
             font-size: 10px;
             padding: 2px 6px;
-            border-radius: 4px;
-            background: #eee;
-            color: #666;
-            margin-top: 5px;
+            border-radius: 999px;
+            background: #EEE4DA;
+            color: #6A4A3A;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
         }
-        .tag.highlight { background: #FFF0F5; color: var(--primary); }
+
+        .timeline-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+            margin-top: 2px;
+        }
+
+        .tag-highlight {
+            background: #FFF0F6;
+            color: var(--soft-red);
+        }
+
+        /* 底部導覽列 */
+        .bottom-nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 54px;
+            background: rgba(255,253,248,0.96);
+            border-top: 1px solid rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 30;
+            backdrop-filter: blur(12px);
+        }
+
+        .bottom-nav-btn {
+            flex: 1;
+            text-align: center;
+            font-size: 11px;
+            color: var(--gray);
+        }
+
+        .bottom-nav-btn span {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 1px;
+        }
+
+        .bottom-nav-btn.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
 
         /* 頁尾 */
-        .footer { text-align: center; padding: 30px 0; color: #ccc; font-size: 12px; }
+        .footer {
+            text-align: center;
+            padding: 22px 0 70px;
+            color: #B8AFA3;
+            font-size: 11px;
+        }
 
-        @keyframes fadeIn { 
-            from { opacity: 0; transform: translateY(10px); } 
-            to { opacity: 1; transform: translateY(0); } 
+        /* 動畫 */
+        @keyframes fadeInScreen {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes itemFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="countdown-badge" id="countdown">計算中...</div>
+        <div class="countdown-badge" id="countdown">
+            ⏳ <span>計算中…</span>
+        </div>
         <div class="header-content">
+            <div class="trip-badge">
+                🍁 京阪紅葉たび 2025
+            </div>
             <h1 id="header-title">Day 1 大阪出發</h1>
-            <div class="subtitle">Trip 2025</div>
+            <div class="subtitle">Kansai Autumn Trip · 6 Days</div>
+            <div class="subline">Osaka · Kyoto · Amanohashidate · Nara</div>
         </div>
     </header>
 
@@ -268,23 +569,36 @@
     <div class="container" id="content-area"></div>
 
     <div class="footer">
-        京阪賞楓 2025 • 個人行程表
+        京阪賞楓 2025 • 旅程手帳<br>
+        Designed for offline use
     </div>
 
+    <nav class="bottom-nav">
+        <div class="bottom-nav-btn active" data-tab="plan">
+            <span>🗓️</span>行程
+        </div>
+        <div class="bottom-nav-btn" data-tab="stay">
+            <span>🏨</span>住宿總覽
+        </div>
+        <div class="bottom-nav-btn" data-tab="tips">
+            <span>📝</span>小提醒
+        </div>
+    </nav>
+
 <script>
-    // 行程資料庫（Bespoke Hotel Shinsaibashi 已套用）
+    // ===== 行程資料 =====
     const tripData = [
         {
             date: "11/27",
             day: "Day 1",
             weekday: "週四",
             location: "大阪 Osaka",
-            weather: { temp: "14°C", icon: "☀️" },
+            weather: { temp: "14°C", icon: "☀️", note: "早晚偏涼，建議備外套" },
             flight: {
                 code: "BR182",
                 from: "KHH 07:05",
                 to: "KIX 10:55",
-                note: "預計 03:30 從萬年路出發"
+                note: "預計 02:30 從萬年路出發"
             },
             hotel: {
                 name: "Bespoke Hotel Shinsaibashi ビスポークホテル心斎橋",
@@ -292,35 +606,73 @@
                 tel: "+81 6-6282-7777",
                 mapUrl: "https://www.google.com/maps/search/?api=1&query=Bespoke+Hotel+Shinsaibashi"
             },
+            nights: 1,
             timeline: [
-                { time: "03:30", title: "出發前往機場", desc: "萬年路出發", tag: "交通" },
-                { time: "07:05", title: "起飛 BR182", desc: "高雄小港機場", tag: "飛行" },
-                { time: "10:55", title: "抵達關西機場", desc: "辦理入境、領取行李", tag: "抵達" },
-                { time: "13:00", title: "前往飯店", desc: "搭乘南海電鐵/Haruka 前往難波/心齋橋", tag: "交通" },
-                { time: "15:00", title: "飯店 Check-in", desc: "Bespoke Hotel Shinsaibashi", tag: "住宿" },
-                { time: "18:00", title: "心齋橋/道頓堀 晚餐", desc: "自由覓食", tag: "餐飲" }
-            ]
+    { 
+        time: "02:30", 
+        title: "從家裡出發前往小西門", 
+        desc: "從萬年路住家搭乘計程車至小西門。", 
+        tag: "交通" 
+    },
+    { 
+        time: "03:00", 
+        title: "接駁巴士前往小港機場", 
+        desc: "於小西門搭乘機場接駁巴士，前往高雄小港機場。", 
+        tag: "交通"
+    },
+    { 
+        time: "07:05", 
+        title: "起飛 BR182", 
+        desc: "高雄小港機場 ✈️ 關西機場。", 
+        tag: "飛行" 
+    },
+    { 
+        time: "10:55", 
+        title: "抵達關西機場", 
+        desc: "辦理入境、領取行李，可先簡單補給。", 
+        tag: "抵達" 
+    },
+    { 
+        time: "13:00", 
+        title: "前往大阪市區", 
+        desc: "搭南海電鐵 / Haruka 至難波，再移動到心齋橋。", 
+        tag: "交通" 
+    },
+    { 
+        time: "15:00", 
+        title: "飯店 Check-in", 
+        desc: "Bespoke Hotel Shinsaibashi，稍作休息。", 
+        tag: "住宿" 
+    },
+    { 
+        time: "18:00", 
+        title: "心齋橋・道頓堀散策", 
+        desc: "晚餐＆逛街，自由覓食章魚燒、燒肉、拉麵。", 
+        tag: "餐飲" 
+    }
+]
         },
         {
             date: "11/28",
             day: "Day 2",
             weekday: "週五",
             location: "京都 Kyoto",
-            weather: { temp: "12°C", icon: "⛅️" },
+            weather: { temp: "12°C", icon: "⛅️", note: "清晨微冷，適合拍照的乾爽天氣" },
             hotel: {
                 name: "The Hotel Seiryu Kyoto Kiyomizu",
                 address: "京都府京都市東山區清水二丁目204-2",
                 tel: "075-532-1111",
                 mapUrl: "https://maps.google.com/?q=The+Hotel+Seiryu+Kyoto+Kiyomizu"
             },
+            nights: 1,
             timeline: [
-                { time: "07:30", title: "出發", desc: "前往伏見稻荷 (JR約15分)", tag: "交通" },
-                { time: "08:00", title: "伏見稻荷大社", desc: "早晨光線佳、人少，拍攝千本鳥居", tag: "景點" },
-                { time: "09:30", title: "移動至嵐山", desc: "JR京都站轉車", tag: "交通" },
-                { time: "10:30", title: "嵐山散策、午餐", desc: "竹林之道、渡月橋、天龍寺", tag: "景點" },
-                { time: "13:00", title: "返回清水寺區", desc: "前往飯店 Check-in / 寄放行李", tag: "交通" },
-                { time: "15:00", title: "和服體驗", desc: "清水寺／祇園店", tag: "體驗" },
-                { time: "17:00", title: "清水寺夜間參拜", desc: "欣賞紅葉點燈 (至20:30)", tag: "重點" }
+                { time: "07:30", title: "出發前往伏見稻荷", desc: "清早搭 JR，約 15 分鐘抵達。", tag: "交通" },
+                { time: "08:00", title: "伏見稻荷大社", desc: "人少、光線佳，慢慢走千本鳥居，拍照留念。", tag: "景點" },
+                { time: "09:30", title: "移動至嵐山", desc: "回京都站轉車，沿途可簡單買點心。", tag: "交通" },
+                { time: "10:30", title: "嵐山散策與午餐", desc: "竹林小徑、渡月橋、天龍寺周邊，感受秋日氣息。", tag: "景點" },
+                { time: "13:00", title: "前往清水寺周邊", desc: "進東山區，前往 Seiryu 飯店辦理入住或寄放行李。", tag: "交通" },
+                { time: "15:00", title: "和服體驗", desc: "於清水寺／祇園店換裝，漫步古街拍照。", tag: "體驗" },
+                { time: "17:00", title: "清水寺夜楓", desc: "夜間參拜，紅葉點燈至 20:30，俯瞰京都夜景。", tag: "重點" }
             ]
         },
         {
@@ -328,37 +680,112 @@
             day: "Day 3",
             weekday: "週六",
             location: "天橋立 Amanohashidate",
-            weather: { temp: "10°C", icon: "☁️" },
+            weather: { temp: "10°C", icon: "☁️", note: "日本海側偏涼，建議穿保暖外套" },
             hotel: {
                 name: "Bespoke Hotel Shinsaibashi ビスポークホテル心斎橋",
                 address: "大阪府大阪市中央区西心斎橋1丁目4-21",
                 tel: "+81 6-6282-7777",
                 mapUrl: "https://www.google.com/maps/search/?api=1&query=Bespoke+Hotel+Shinsaibashi"
             },
+            nights: 1,
             timeline: [
-                { time: "07:30", title: "京都車站集合", desc: "八條口出發，一日遊巴士", tag: "集合" },
-                { time: "10:00", title: "天橋立", desc: "傘松公園展望台 (日本三景)", tag: "景點" },
-                { time: "13:00", title: "伊根灣遊船", desc: "觀賞舟屋群、餵海鷗", tag: "體驗" },
-                { time: "18:30", title: "返回京都/大阪", desc: "結束一日遊", tag: "交通" },
-                { time: "20:00", title: "返回大阪飯店", desc: "Bespoke Hotel Shinsaibashi", tag: "住宿" }
-            ]
+    { 
+        time: "09:00",
+        title: "前往集合點",
+        desc: "JR東海京都站八條東口直行 110 公尺（請提早 15 分鐘到達集合點）。",
+        tag: "集合"
+    },
+    { 
+        time: "11:20",
+        title: "抵達伊根・漫步舟屋之町",
+        desc: "探索日本重要文化景觀「舟屋」，停留約 120 分鐘。",
+        tag: "景點"
+    },
+    { 
+        time: "",
+        title: "伊根灣展望台",
+        desc: "登上觀景台欣賞伊根灣；海灣如藍寶石般晶瑩，群山與海景交織成一幅天然畫卷。",
+        tag: "景點"
+    },
+    { 
+        time: "",
+        title: "INE CAFE（自費）",
+        desc: "一邊喝咖啡一邊欣賞窗外絕景（每週三休店或臨時閉店時改為伊根老街散策）。",
+        tag: "餐飲"
+    },
+    { 
+        time: "",
+        title: "伊根浦公園散策",
+        desc: "漫步於海邊公園，近距離欣賞舟屋建築，感受深厚歷史韻味。",
+        tag: "景點"
+    },
+    { 
+        time: "",
+        title: "伊根遊船（自費）",
+        desc: "搭乘遊船感受海上風光，可購買蝦片餵食海鷗，體驗當地特色。",
+        tag: "體驗"
+    },
+    { 
+        time: "14:10",
+        title: "抵達天橋立",
+        desc: "日本三景之一，停留約 120 分鐘。",
+        tag: "景點"
+    },
+    { 
+        time: "",
+        title: "天橋立 View Land（自費）",
+        desc: "搭乘獨特纜車登高，從展望台俯瞰天橋立的絕美全景。",
+        tag: "體驗"
+    },
+    { 
+        time: "",
+        title: "智恩寺參拜",
+        desc: "可祈求學業、事業順利，體驗特色扇形御守（詩簽）。",
+        tag: "景點"
+    },
+    { 
+        time: "",
+        title: "迴旋橋觀賞",
+        desc: "每小時通船一次（冬季可能減少），可拍攝特別的開橋景象。",
+        tag: "景點"
+    },
+    { 
+        time: "",
+        title: "天橋立海水浴場散步",
+        desc: "漫步於白色沙灘，享受海邊的寧靜與自然美景。",
+        tag: "景點"
+    },
+    { 
+        time: "16:10",
+        title: "集合返程",
+        desc: "於指定集合地點搭車返回京都。",
+        tag: "交通"
+    },
+    { 
+        time: "17:40",
+        title: "抵達京都",
+        desc: "返回京都站，結束豐富充實的一日行程。",
+        tag: "交通"
+    }
+]
         },
         {
             date: "11/30",
             day: "Day 4",
             weekday: "週日",
             location: "大阪 Osaka",
-            weather: { temp: "13°C", icon: "🍁" },
+            weather: { temp: "13°C", icon: "🍁", note: "白天舒適，適合戶外散步與購物" },
             hotel: {
                 name: "Bespoke Hotel Shinsaibashi ビスポークホテル心斎橋",
                 address: "大阪府大阪市中央区西心斎橋1丁目4-21",
                 tel: "+81 6-6282-7777",
                 mapUrl: "https://www.google.com/maps/search/?api=1&query=Bespoke+Hotel+Shinsaibashi"
             },
+            nights: 1,
             timeline: [
-                { time: "09:00", title: "大阪城公園", desc: "參觀天守閣、紅葉", tag: "景點" },
-                { time: "12:00", title: "梅田", desc: "GRAND FRONT、大丸百貨、Lucua 逛街", tag: "購物" },
-                { time: "18:00", title: "天王寺てんしば", desc: "聖誕市集 🎄、燈飾散步", tag: "活動" }
+                { time: "09:00", title: "大阪城公園", desc: "漫步城公園，欣賞天守閣與周邊紅葉。", tag: "景點" },
+                { time: "12:00", title: "梅田逛街", desc: "GRAND FRONT、大丸百貨、Lucua，自由購物。", tag: "購物" },
+                { time: "18:00", title: "天王寺てんしば", desc: "聖誕市集與燈飾散步，感受大阪冬季氛圍。", tag: "活動" }
             ]
         },
         {
@@ -366,17 +793,18 @@
             day: "Day 5",
             weekday: "週一",
             location: "奈良/大阪 Nara/Osaka",
-            weather: { temp: "14°C", icon: "🚶‍♂️" },
+            weather: { temp: "14°C", icon: "🚶‍♂️", note: "行走較多的一天，建議穿好走鞋" },
             hotel: {
                 name: "Bespoke Hotel Shinsaibashi ビスポークホテル心斎橋",
                 address: "大阪府大阪市中央区西心斎橋1丁目4-21",
                 tel: "+81 6-6282-7777",
                 mapUrl: "https://www.google.com/maps/search/?api=1&query=Bespoke+Hotel+Shinsaibashi"
             },
+            nights: 1,
             timeline: [
-                { time: "09:00", title: "方案 A: 奈良", desc: "近鐵難波出發(45分) -> 東大寺、小鹿、春日大社", tag: "選擇" },
-                { time: "09:00", title: "方案 B: 大阪", desc: "黑門市場早午餐 -> 心齋橋最後補貨", tag: "選擇" },
-                { time: "19:00", title: "整理行李", desc: "準備明日返台", tag: "提醒" }
+                { time: "09:00", title: "方案 A：奈良小鹿之旅", desc: "近鐵難波出發約 45 分，東大寺、奈良公園與春日大社。", tag: "選擇" },
+                { time: "09:00", title: "方案 B：大阪悠閒散策", desc: "黑門市場早午餐，心齋橋・難波最後採買。", tag: "選擇" },
+                { time: "19:00", title: "整理行李", desc: "確認戰利品、護照與登機資料，準備隔日返台。", tag: "提醒" }
             ]
         },
         {
@@ -384,175 +812,372 @@
             day: "Day 6",
             weekday: "週二",
             location: "返家 Home",
-            weather: { temp: "15°C", icon: "✈️" },
+            weather: { temp: "15°C", icon: "✈️", note: "以機場室內移動為主，輕便穿著即可" },
             flight: {
                 code: "BR181",
                 from: "KIX 11:55",
                 to: "KHH 14:30",
-                note: "08:00 從飯店離開"
+                note: "建議 08:00 從飯店出發前往機場"
             },
             timeline: [
-                { time: "08:00", title: "飯店 Check-out", desc: "前往關西機場", tag: "交通" },
-                { time: "09:55", title: "抵達機場", desc: "報到、免稅店購物", tag: "機場" },
-                { time: "11:55", title: "起飛 BR181", desc: "返回甜蜜的家", tag: "飛行" },
-                { time: "14:30", title: "抵達高雄", desc: "平安回家", tag: "抵達" }
+                { time: "08:00", title: "飯店 Check-out", desc: "從大阪前往關西機場，預留足夠時間。", tag: "交通" },
+                { time: "09:55", title: "抵達機場", desc: "辦理報到、托運行李，逛免稅店。", tag: "機場" },
+                { time: "11:55", title: "起飛 BR181", desc: "帶著滿滿紅葉與回憶返家。", tag: "飛行" },
+                { time: "14:30", title: "抵達高雄", desc: "入境、領行李，結束此次京阪賞楓之旅。", tag: "抵達" }
             ]
         }
     ];
 
+    const tagIcons = {
+        "交通": "🚆",
+        "飛行": "✈️",
+        "抵達": "🏁",
+        "餐飲": "🍽️",
+        "景點": "🏯",
+        "體驗": "🎎",
+        "重點": "✨",
+        "住宿": "🏨",
+        "活動": "🎄",
+        "購物": "🛍️",
+        "提醒": "🔔",
+        "選擇": "🔀",
+        "集合": "📍",
+        "機場": "🛄"
+    };
+
     let currentIndex = 0;
+    let currentTab = "plan";
 
     function init() {
         renderNav();
         renderDay(0);
         startCountdown();
+        setupBottomNav();
+        setupSwipe();
     }
 
     // 渲染日期導航
     function renderNav() {
-        const nav = document.getElementById('date-nav');
-        nav.innerHTML = '';
+        const nav = document.getElementById("date-nav");
+        nav.innerHTML = "";
         tripData.forEach((day, index) => {
-            const div = document.createElement('div');
-            div.className = `date-item ${index === 0 ? 'active' : ''}`;
+            const div = document.createElement("div");
+            div.className = "date-item" + (index === 0 ? " active" : "");
             div.onclick = () => renderDay(index);
+            const dayNum = day.date.split("/")[1];
             div.innerHTML = `
                 <div class="date-day">${day.weekday}</div>
-                <div class="date-num">${day.date.split('/')[1]}</div>
+                <div class="date-num">${dayNum}</div>
             `;
             nav.appendChild(div);
         });
     }
 
-    // 渲染主要內容
+    // 渲染主要內容（依 tab）
     function renderDay(index) {
         currentIndex = index;
         const data = tripData[index];
-        const container = document.getElementById('content-area');
-        const headerTitle = document.getElementById('header-title');
-        
-        headerTitle.innerText = `${data.day} ${data.location.split(' ')[0]}`;
-        
-        document.querySelectorAll('.date-item').forEach((el, i) => {
-            el.classList.toggle('active', i === index);
+        const container = document.getElementById("content-area");
+        const headerTitle = document.getElementById("header-title");
+
+        headerTitle.innerText = `${data.day} ${data.location.split(" ")[0]}`;
+
+        document.querySelectorAll(".date-item").forEach((el, i) => {
+            el.classList.toggle("active", i === index);
         });
-        
-        const nav = document.getElementById('date-nav');
+
+        const nav = document.getElementById("date-nav");
         const activeEl = nav.children[index];
         if (activeEl) {
             nav.scrollTo({
                 left: activeEl.offsetLeft - nav.clientWidth / 2 + activeEl.clientWidth / 2,
-                behavior: 'smooth'
+                behavior: "smooth"
             });
         }
 
-        let html = '';
+        container.style.opacity = 0;
+        setTimeout(() => {
+            if (currentTab === "plan") {
+                container.innerHTML = buildPlanHtml(data);
+            } else if (currentTab === "stay") {
+                container.innerHTML = buildStayHtml();
+            } else {
+                container.innerHTML = buildTipsHtml();
+            }
+            container.style.opacity = 1;
+            container.style.animation = "fadeInScreen 0.35s ease";
+        }, 100);
+    }
 
-        // 1. 天氣 Widget
+    function buildPlanHtml(data) {
+        let html = "";
+
+        // 天氣 Widget
         html += `
             <div class="weather-widget">
-                <div class="weather-info">
-                    <span class="weather-loc">${data.location}</span>
-                    <span class="weather-temp">${data.weather.temp}</span>
+                <div class="weather-left">
+                    <div class="weather-loc">${data.location}</div>
+                    <div class="weather-temp">${data.weather.temp}</div>
+                    <div class="weather-extra">${data.weather.note || ""}</div>
                 </div>
-                <div class="weather-icon">${data.weather.icon}</div>
+                <div class="weather-right">
+                    <div class="weather-icon">${data.weather.icon}</div>
+                    <div class="weather-day-label">${data.day}・${data.date}</div>
+                </div>
             </div>
         `;
 
-        // 2. 航班卡片
+        // 航班
         if (data.flight) {
             html += `
                 <div class="section-title">航班資訊</div>
                 <div class="card flight-card">
-                    <div class="flight-route">
-                        <span>${data.flight.code}</span>
-                        <span class="flight-icon">✈️</span>
-                    </div>
-                    <div class="card-row" style="margin-top:10px; justify-content:space-between;">
-                        <span>${data.flight.from}</span>
-                        <span>${data.flight.to}</span>
-                    </div>
-                    <div class="card-row" style="color:var(--primary); font-size:12px;">
-                        <span class="icon">ℹ️</span>
-                        <span>${data.flight.note}</span>
+                    <div class="card-inner">
+                        <div class="flight-header">
+                            <div class="flight-code">${data.flight.code}</div>
+                            <div class="flight-tag">✈ 往返航班</div>
+                        </div>
+                        <div class="flight-route">
+                            <span>${data.flight.from}</span>
+                            <span>${data.flight.to}</span>
+                        </div>
+                        <div class="flight-note">ℹ️ ${data.flight.note}</div>
                     </div>
                 </div>
             `;
         }
 
-        // 3. 時間軸
-        html += `<div class="section-title">今日行程</div><div class="timeline">`;
-        data.timeline.forEach(item => {
+        // 行程時間軸
+        html += `
+            <div class="section-title">今日行程</div>
+            <div class="day-label">
+                <span class="dot"></span>
+                ${data.weekday} · ${data.location}
+            </div>
+            <div class="timeline">
+        `;
+        data.timeline.forEach((item) => {
+            const isHighlight = ["重點","住宿","飛行"].includes(item.tag);
+            const tagClass = isHighlight ? "timeline-tag-chip tag-highlight" : "timeline-tag-chip";
+            const icon = tagIcons[item.tag] || "📌";
+
             html += `
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-time">${item.time}</div>
                     <div class="timeline-content">
-                        <div class="timeline-title">${item.title}</div>
+                        <div class="timeline-header-row">
+                            <div class="timeline-title">${item.title}</div>
+                            ${item.tag ? `<div class="${tagClass}">${icon} ${item.tag}</div>` : ""}
+                        </div>
                         <div class="timeline-desc">${item.desc}</div>
-                        ${item.tag ? `<span class="tag ${['重點','住宿','飛行'].includes(item.tag) ? 'highlight' : ''}">${item.tag}</span>` : ''}
                     </div>
                 </div>
             `;
         });
         html += `</div>`;
 
-        // 4. 住宿卡片
+        // 住宿
         if (data.hotel) {
             html += `
                 <div class="section-title">今晚住宿</div>
                 <div class="card hotel-card">
-                    <span class="hotel-name">${data.hotel.name}</span>
-                    <div class="card-row">
-                        <span class="icon">📍</span>
-                        <div>
-                            ${data.hotel.address}
-                            <a href="${data.hotel.mapUrl}" target="_blank" class="map-link">導航</a>
+                    <div class="card-inner">
+                        <span class="hotel-name">${data.hotel.name}</span>
+                        <div class="hotel-night-chip">今夜住宿 · ${
+    data.hotel.address.includes("大阪") ? "大阪" :
+    data.hotel.address.includes("京都") ? "京都" :
+    data.hotel.address.includes("奈良") ? "奈良" :
+    data.location.split(" ")[0]
+}</div>
+                        <div class="card-row">
+                            <span class="icon">📍</span>
+                            <div>
+                                ${data.hotel.address}
+                                <a href="${data.hotel.mapUrl}" target="_blank" class="map-link">地圖導航</a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="card-row">
-                        <span class="icon">📞</span>
-                        <span>${data.hotel.tel}</span>
+                        <div class="card-row">
+                            <span class="icon">📞</span>
+                            <span>${data.hotel.tel}</span>
+                        </div>
                     </div>
                 </div>
             `;
         }
 
-        container.style.opacity = 0;
-        setTimeout(() => {
-            container.innerHTML = html;
-            container.style.opacity = 1;
-            container.style.animation = 'fadeIn 0.4s ease forwards';
-        }, 150);
+        return html;
+    }
+
+    // 住宿總覽 tab
+    function buildStayHtml() {
+        // 依飯店去彙整住宿晚數
+        const hotelMap = new Map();
+        tripData.forEach(day => {
+            if (day.hotel) {
+                const key = day.hotel.name;
+                if (!hotelMap.has(key)) {
+                    hotelMap.set(key, {
+                        info: day.hotel,
+                        nights: 0,
+                        dates: []
+                    });
+                }
+                const entry = hotelMap.get(key);
+                entry.nights += day.nights || 1;
+                entry.dates.push(`${day.date}（${day.weekday}）`);
+            }
+        });
+
+        let html = `<div class="section-title">住宿總覽</div>`;
+
+        hotelMap.forEach((value, key) => {
+            html += `
+                <div class="card hotel-card">
+                    <div class="card-inner">
+                        <span class="hotel-name">${key}</span>
+                        <div class="hotel-night-chip">共住宿 ${value.nights} 晚</div>
+                        <div class="card-row">
+                            <span class="icon">📅</span>
+                            <div>${value.dates.join(" · ")}</div>
+                        </div>
+                        <div class="card-row">
+                            <span class="icon">📍</span>
+                            <div>
+                                ${value.info.address}
+                                <a href="${value.info.mapUrl}" target="_blank" class="map-link">地圖導航</a>
+                            </div>
+                        </div>
+                        <div class="card-row">
+                            <span class="icon">📞</span>
+                            <span>${value.info.tel}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        return html;
+    }
+
+    // 小提醒 tab
+    function buildTipsHtml() {
+        const first = tripData[0];
+        const last = tripData[tripData.length - 1];
+
+        return `
+            <div class="section-title">出發前小提醒</div>
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-row"><span class="icon">🛂</span>
+                        <div><span class="card-label">證件：</span>護照效期至少六個月，影本可存手機備用。</div>
+                    </div>
+                    <div class="card-row"><span class="icon">💴</span>
+                        <div><span class="card-label">現金：</span>建議準備少量日幣零錢（自販機、神社投幣）。</div>
+                    </div>
+                    <div class="card-row"><span class="icon">📶</span>
+                        <div><span class="card-label">網路：</span>確認 Wi-Fi 分享器或 eSIM 啟用日期。</div>
+                    </div>
+                    <div class="card-row"><span class="icon">💊</span>
+                        <div><span class="card-label">藥品：</span>腸胃藥、感冒藥、個人慢性病藥物。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">旅程資訊</div>
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-row">
+                        <span class="icon">📅</span>
+                        <div>
+                            <span class="card-label">日期：</span>
+                            ${first.date} ～ ${last.date}（${tripData.length} 日）
+                        </div>
+                    </div>
+                    <div class="card-row">
+                        <span class="icon">✈️</span>
+                        <div>
+                            <span class="card-label">去程：</span>${first.flight ? first.flight.code + " · " + first.flight.from + " → " + first.flight.to : "－"}
+                        </div>
+                    </div>
+                    <div class="card-row">
+                        <span class="icon">✈️</span>
+                        <div>
+                            <span class="card-label">回程：</span>${last.flight ? last.flight.code + " · " + last.flight.from + " → " + last.flight.to : "－"}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
     }
 
     // 倒數計時器
     function startCountdown() {
-        const tripStart = new Date('2025-11-27T00:00:00').getTime();
-        const el = document.getElementById('countdown');
-        
+        const tripStart = new Date("2025-11-27T00:00:00").getTime();
+        const el = document.getElementById("countdown").querySelector("span");
+
         function update() {
             const now = new Date().getTime();
             const diff = tripStart - now;
-            
+
             if (diff < 0) {
-                el.innerText = "旅程進行中！";
+                el.innerText = "旅程進行中";
                 return;
             }
-            
             const days = Math.floor(diff / (1000 * 60 * 60 * 24));
             el.innerText = `倒數 ${days} 天`;
         }
-        
+
         update();
         setInterval(update, 60000);
     }
 
-    // 啟動 PWA 的 service worker
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./service-worker.js')
-                .catch(err => console.log('SW registration failed', err));
+    // 底部導覽列
+    function setupBottomNav() {
+        document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const tab = btn.getAttribute("data-tab");
+                if (tab === currentTab) return;
+                currentTab = tab;
+
+                document.querySelectorAll(".bottom-nav-btn").forEach(b =>
+                    b.classList.toggle("active", b === btn)
+                );
+                renderDay(currentIndex);
+            });
+        });
+    }
+
+    // 簡單左右滑動切換 Day
+    function setupSwipe() {
+        let startX = null;
+        const area = document.getElementById("content-area");
+
+        area.addEventListener("touchstart", (e) => {
+            startX = e.touches[0].clientX;
+        });
+
+        area.addEventListener("touchend", (e) => {
+            if (startX === null) return;
+            const endX = e.changedTouches[0].clientX;
+            const diff = endX - startX;
+            const threshold = 50; // px
+            if (Math.abs(diff) > threshold) {
+                if (diff < 0 && currentIndex < tripData.length - 1) {
+                    renderDay(currentIndex + 1);
+                } else if (diff > 0 && currentIndex > 0) {
+                    renderDay(currentIndex - 1);
+                }
+            }
+            startX = null;
+        });
+    }
+
+    // PWA Service Worker
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./service-worker.js")
+                .catch(err => console.log("SW registration failed", err));
         });
     }
 
